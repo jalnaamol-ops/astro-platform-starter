@@ -1,34 +1,214 @@
 ---
-import '../../src/styles/globals.css';
-import '@fontsource-variable/inter/wght.css';
-import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-
 interface Props {
-    title: string;
+  title?: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title = "Shri Swami Samarth Data Care Services | Data Recovery in Jalna",
+  description = "Professional data recovery assistance in Jalna, Maharashtra for Hard Disk, SSD, Pen Drive, Memory Card, Laptop and CCTV storage devices."
+} = Astro.props;
+
+const canonicalUrl = "https://shriswamisamarthdatacare.netlify.app/";
+const phone = "9371339777";
 ---
 
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <title>{title}</title>
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin />
-    </head>
-    <body class="antialiased text-white bg-complementary">
-        <div class="flex flex-col min-h-screen px-6 bg-noise sm:px-12">
-            <div class="flex flex-col w-full max-w-5xl mx-auto grow">
-                <Header />
-                <main class="grow"><slot /></main>
-                <Footer />
-            </div>
-        </div>
-    </body>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <title>{title}</title>
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large"
+    />
+
+    <link
+      rel="canonical"
+      href={canonicalUrl}
+    />
+
+    <meta name="author" content="Shri Swami Samarth Data Care Services" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:title"
+      content={title}
+    />
+
+    <meta
+      property="og:description"
+      content={description}
+    />
+
+    <meta
+      property="og:url"
+      content={canonicalUrl}
+    />
+
+    <meta
+      property="og:site_name"
+      content="Shri Swami Samarth Data Care Services"
+    />
+
+    <!-- Twitter -->
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content={title}
+    />
+
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+    <!-- Local Business / Data Recovery Service Schema -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://shriswamisamarthdatacare.netlify.app/#business",
+        "name": "Shri Swami Samarth Data Care Services",
+        "url": "https://shriswamisamarthdatacare.netlify.app/",
+        "telephone": "+91 9371339777",
+        "description": "Data recovery assistance in Jalna, Maharashtra for Hard Disk, SSD, Pen Drive, Memory Card, Laptop and CCTV storage devices.",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Jalna"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Maharashtra"
+          }
+        ],
+        "serviceType": [
+          "Hard Disk Data Recovery",
+          "SSD Data Recovery",
+          "CCTV HDD Recovery",
+          "Pen Drive Data Recovery",
+          "Memory Card Data Recovery",
+          "Laptop Data Recovery"
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: #07111f;
+        color: #f8fafc;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+    </style>
+  </head>
+
+  <body>
+    <slot />
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/919371339777?text=Hello%2C%20I%20need%20data%20recovery%20assistance%20in%20Jalna."
+      aria-label="Contact Shri Swami Samarth Data Care Services on WhatsApp"
+      style="
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 9999;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #22c55e;
+        color: #03140a;
+        text-decoration: none;
+        font-size: 28px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      "
+    >
+      💬
+    </a>
+
+    <!-- Mobile Call Button -->
+    <a
+      href={`tel:+91${phone}`}
+      aria-label={`Call ${phone}`}
+      style="
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 9999;
+        padding: 12px 16px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: #22d3ee;
+        color: #04202a;
+        text-decoration: none;
+        font-weight: 900;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      "
+    >
+      📞 Call
+    </a>
+  </body>
 </html>
